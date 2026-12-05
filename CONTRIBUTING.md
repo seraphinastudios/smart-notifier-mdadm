@@ -9,6 +9,7 @@ Run release-tool tests with `npm ci --ignore-scripts --no-audit --no-fund` follo
 by `npm test`. See [release documentation](docs/releases.md) for package checks.
 
 Use Conventional Commit PR titles, for example `fix: preserve configuration comments`
-or `test: cover notification timeout`. CI validates titles, tests, package builds,
-and CodeQL analysis. Review changes to configuration writes and release credentials
-especially carefully. The runtime has no third-party Python dependencies.
+or `test: cover notification timeout`. CI validates titles, tests and package builds;
+GitHub's CodeQL default setup scans every pull request. Review changes to
+configuration writes and release credentials especially carefully. The runtime has
+no third-party Python dependencies.

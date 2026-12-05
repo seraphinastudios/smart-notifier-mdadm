@@ -57,15 +57,18 @@ permission. Pull-request jobs use a read-only token.
 
 ## Repository setup
 
-The intended GitHub settings match velvet-scroll, adapted to these checks:
+The repository lives in the `seraphinastudios` organization, whose rulesets and
+security configuration apply to it:
 
-- **Smart Notifier mdadm validation**, **CodeQL validation**, and
-  **Conventional PR title** required for changes through pull requests.
-- Main and maintenance branches require linear history and resolved conversations;
-  force pushes and deletion are blocked, as are changes to `v*` release tags.
+- **Smart Notifier mdadm validation** and **Conventional PR title** are required
+  for changes through pull requests, on `main` and `N.N.x` maintenance branches.
+- `main` requires linear history and resolved conversations and cannot be
+  force-pushed or deleted; `v*` release tags cannot be changed or deleted.
+- Changes under `.github/` need the owner's code-owner approval (`CODEOWNERS`).
 - Squash merging uses PR title/body and deletes merged feature branches.
 - GitHub Actions tokens default to read-only and cannot approve pull requests.
-- CodeQL analyzes Python, JavaScript release tooling, and Actions workflows.
+- CodeQL (GitHub's default setup, extended query suite) analyzes Python,
+  JavaScript release tooling, and Actions workflows.
 - Dependabot updates the build tooling and action dependencies.
 
 Workflow files configure CI. Branch protections and security settings are GitHub
