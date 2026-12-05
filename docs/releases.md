@@ -61,12 +61,16 @@ The repository lives in the `seraphinastudios` organization, whose rulesets and
 security configuration apply to it:
 
 - **Smart Notifier mdadm validation** and **Conventional PR title** are required
-  for changes through pull requests, on `main` and `N.N.x` maintenance branches.
-- `main` requires linear history and resolved conversations and cannot be
-  force-pushed or deleted; `v*` release tags cannot be changed or deleted.
+  checks. `main` takes changes only through pull requests, requires linear
+  history and resolved conversations, and cannot be force-pushed or deleted.
+  `N.N.x` maintenance branches get the required checks only.
+- Release tags (`v` followed by a digit) cannot be moved, force-pushed or
+  deleted.
 - Changes under `.github/` need the owner's code-owner approval (`CODEOWNERS`).
 - Squash merging uses PR title/body and deletes merged feature branches.
 - GitHub Actions tokens default to read-only and cannot approve pull requests.
+  Workflows may only use the organization's allowlisted actions, pinned to a
+  full commit SHA.
 - CodeQL (GitHub's default setup, extended query suite) analyzes Python,
   JavaScript release tooling, and Actions workflows.
 - Dependabot updates the build tooling and action dependencies.

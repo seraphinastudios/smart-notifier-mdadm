@@ -13,12 +13,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Validate Conventional Commit format
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = context.payload.pull_request.title;
-            const conventional = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()\r\n]+\))?!?: \S.*$/;
-            if (/[\r\n]/.test(title) || !conventional.test(title)) {
-              core.setFailed('Use a Conventional Commit title, such as "fix(config): preserve comments".');
-            }
-
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()]+\))?!?: [^[:space:]].*$'
+          if [[ "${PR_TITLE}" == *$'\n'* || "${PR_TITLE}" == *$'\r'* || ! ${PR_TITLE} =~ ${pattern} ]]; then
+            echo 'Use a Conventional Commit title, such as "fix(config): preserve comments".' >&2
+            exit 1
+          fi
