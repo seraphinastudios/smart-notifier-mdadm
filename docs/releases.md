@@ -15,8 +15,8 @@ make clean packages
 ```
 
 Package builds require Python 3, `dpkg-deb` (from `dpkg`), and standard Linux
-shell/archive tools. Node 22.14+ is for release planning and its tests; it is not
-a runtime dependency of the adapter. CI uses Node 24. A C compiler is not needed for this Python adapter. Packages are written under `dist/`, which must be empty before a build, and
+shell/archive tools. Node 26.14.0+ is for release planning and its tests; it is not
+a runtime dependency of the adapter. CI uses Node 26.14.0. A C compiler is not needed for this Python adapter. Packages are written under `dist/`, which must be empty before a build, and
 can be built without root. Neither builder installs the adapter on the build host.
 
 Package versions come from Git tags or an explicit `PACKAGE_VERSION`; an
